@@ -103,14 +103,31 @@ const AdminProducts = () => {
               className="rounded-md border border-slate-200 px-4 py-2 focus:border-primary focus:outline-none"
               required
             />
-            <input
-              type="url"
-              placeholder="Image URL"
-              value={form.image}
-              onChange={(event) => setForm((prev) => ({ ...prev, image: event.target.value }))}
-              className="rounded-md border border-slate-200 px-4 py-2 focus:border-primary focus:outline-none"
-              required
-            />
+          
+
+<div className="w-full">
+  <input
+    type="file"
+    accept="image/*"
+    onChange={(event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const fileReader = new FileReader();
+      fileReader.onload = () => {
+        setForm((prev) => ({ ...prev, image: fileReader.result as string }));
+      };
+      fileReader.readAsDataURL(file);
+    }}
+    className="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700
+               file:mr-4 file:rounded-md file:border file:border-slate-300 file:bg-slate-100
+               file:px-4 file:py-2 file:text-sm file:text-slate-700
+               hover:file:bg-slate-200 focus:outline-none focus:border-primary"
+    required
+  />
+</div>
+
+
             <input
               type="number"
               placeholder="Price"
